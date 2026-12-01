@@ -65,7 +65,7 @@ If Wave can't build a module, the automatic bumps may be the cause. Before dropp
 
 A container that builds can still fail when it runs (summarizedexperiment 1.32.0 failed with `no package called 'GenomeInfoDbData'`). If the only fix is a tool version bump, ask the user before keeping it.
 
-A dependency the old image fixed implicitly can resolve to something incompatible once unpinned. metaphlan 4.1.1 resolved to python 3.14, which has no `distutils`, and crashed. Pinning python=3.10.14 and numpy=1.26.4, as in the old quay.io image, fixed it. If a migrated container crashes at import, compare its key runtime versions with the old image.
+A dependency the old image fixed implicitly can resolve to something incompatible once unpinned. metaphlan 4.1.1 resolved to python 3.14, which has no `distutils`, and crashed. Pinning python=3.10.14 and numpy=1.26.4, as in the old quay.io image, fixed it. For velocyto, numpy_groupies 0.16.8 uses numba `cache=True`, which fails because site-packages is read-only in the container; pinning 0.9.22 from the old image fixed it. If a migrated container crashes at import or JIT time, compare its key runtime versions with the old image and pin any that resolved far newer.
 
 If nothing works, drop the module:
 
